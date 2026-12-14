@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Pemesanan dan Pembayaran Raja Ayam - Validasi form pelanggan, perhitungan total, dan pencetakan struk transaksi.">
+  <title>Raja Ayam | Pemesanan &amp; Pembayaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-raja-ayam.jpeg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+
+  <!-- Header & Navigasi -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Raja Ayam">
+        <img src="assets/img/logo-raja-ayam.jpeg" alt="Logo Raja Ayam" class="brand-mark brand-mark-img" width="44" height="44">
+        <span class="brand-text">
+          <strong>Raja Ayam</strong>
+          <span>Digital Food Ordering</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html">Menu &amp; Paket</a></li>
+          <li><a href="checkout.html" class="active">Pemesanan</a></li>
+          <li><a href="riwayat.html">Pesanan Saya</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-pill-btn">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Halaman -->
+    <section class="page-banner no-print">
+      <div class="container">
+        <h1>Konfirmasi Pemesanan &amp; Pembayaran</h1>
+        <p>Lengkapi data pemesan, pilih tipe layanan dan metode pembayaran, lalu konfirmasi pesanan untuk mencatat transaksi ke sistem.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Container Form & Ringkasan -->
+        <div class="checkout-grid no-print" id="checkoutSection">
+          <!-- Form Pemesanan dengan Validasi -->
+          <article class="card-box">
+            <h2>Formulir Data Pemesan</h2>
+            <form id="checkoutForm" novalidate>
+              <fieldset class="form-fieldset">
+                <legend>1. Identitas Pelanggan</legend>
+
+                <div class="form-group">
+                  <label for="customerName">Nama Lengkap Pemesan *</label>
+                  <input type="text" id="customerName" class="input-control" placeholder="Masukkan nama lengkap (min. 3 huruf)">
+                  <span class="error-text" id="errorName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPhone">Nomor WhatsApp / HP *</label>
+                  <input type="tel" id="customerPhone" class="input-control" placeholder="Contoh: 081234567890">
+                  <span class="error-text" id="errorPhone"></span>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend>2. Tipe Layanan Restoran</legend>
+
+                <div class="radio-cards" role="radiogroup" aria-label="Pilih tipe layanan">
+                  <label class="radio-card">
+                    <input type="radio" name="serviceType" value="dine-in" checked>
+                    <strong>Dine-In</strong>
+                    <span>Makan di meja restoran</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="serviceType" value="take-away">
+                    <strong>Take Away</strong>
+                    <span>Ambil langsung di kasir</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="serviceType" value="delivery">
+                    <strong>Delivery</strong>
+                    <span>Diantar (+Rp 10.000)</span>
+                  </label>
+                </div>
+
+                <!-- Field Kondisional: Nomor Meja (Dine-In) -->
+                <div class="form-group" id="tableNumberGroup" style="margin-top: 14px;">
+                  <label for="tableNumber">Nomor Meja (1 - 50) *</label>
+                  <input type="number" id="tableNumber" class="input-control" min="1" max="50" placeholder="Contoh: 12">
+                  <span class="error-text" id="errorTable"></span>
+                </div>
+
+                <!-- Field Kondisional: Alamat Pengiriman (Delivery) -->
+                <div class="form-group" id="deliveryAddressGroup" style="margin-top: 14px; display: none;">
+                  <label for="deliveryAddress">Alamat Pengiriman Lengkap *</label>
+                  <textarea id="deliveryAddress" class="input-control" rows="3" placeholder="Jl. Contoh No. 10, Patokan dekat kampus..."></textarea>
+                  <span class="error-text" id="errorAddress"></span>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend>3. Metode Pembayaran (Payment Gateway) &amp; Catatan</legend>
+
+                <div class="form-group">
+                  <label for="paymentMethod">Pilih Metode Pembayaran *</label>
+                  <select id="paymentMethod" class="input-control">
+                    <option value="">-- Pilih Metode Pembayaran --</option>
+                    <option value="QRIS Raja Ayam">QRIS Raja Ayam (Scan Instan via Payment Gateway)</option>
+                    <option value="Transfer Bank (BCA / BRI / Mandiri)">Transfer Bank Virtual Account (BCA / BRI / Mandiri)</option>
+                    <option value="E-Wallet (GoPay / OVO / DANA)">E-Wallet Instan (GoPay / OVO / DANA)</option>
+                    <option value="Tunai (Kasir / COD)">Tunai (Bayar di Kasir / COD)</option>
+                  </select>
+                  <span class="error-text" id="errorPayment"></span>
+                  <div class="payment-hint-box" id="paymentMethodHint" style="display: none;"></div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="orderNote">Catatan Tambahan (Opsional)</label>
+                  <input type="text" id="orderNote" class="input-control" placeholder="Misal: Minta sendok plastik, es sedikit">
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submitOrderBtn">
+                Lanjut ke Pembayaran &rarr;
+              </button>
+            </form>
+          </article>
+
+          <!-- Ringkasan Pesanan -->
+          <aside class="card-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h2 style="margin-bottom: 0;">Ringkasan Pesanan</h2>
+              <a href="menu.html" style="font-size: 0.86rem; color: var(--color-primary); font-weight: 700;">+ Ubah Menu</a>
+            </div>
+
+            <div class="cart-items-list" id="checkoutCartList" style="max-height: 360px;">
+              <!-- Dirender oleh JS -->
+            </div>
+
+            <form class="promo-form" id="checkoutPromoForm">
+              <input type="text" id="checkoutPromoInput" class="input-control" placeholder="Kode promo (RAJA10 / MAHASISWA)">
+              <button type="submit" class="btn btn-secondary btn-sm">Terapkan</button>
+            </form>
+            <p id="checkoutPromoMsg" style="font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;"></p>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal Pesanan</span>
+                <span id="coSubtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Diskon Promo</span>
+                <span id="coDiscount">- Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Pajak Restoran (10%)</span>
+                <span id="coTax">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="coDelivery">Rp 0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span id="coTotal">Rp 0</span>
+              </div>
+            </div>
+
+            <p style="font-size: 0.82rem; color: var(--color-text-muted);">
+              * Pastikan seluruh item sudah sesuai sebelum menekan tombol konfirmasi.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Panel Struk Transaksi Berhasil (Muncul setelah form valid disubmit) -->
+        <section id="receiptSuccessSection" class="card-box" style="display: none; max-width: 640px; margin: 0 auto;">
+          <div class="receipt-box" id="printableReceipt">
+            <!-- Dirender otomatis oleh JavaScript -->
+          </div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px;">
+            <button type="button" class="btn btn-secondary" id="printReceiptBtn">Cetak Struk</button>
+            <button type="button" class="btn btn-accent" id="reopenGatewayBtn" style="display: none;">Bayar QRIS Sekarang</button>
+            <a href="riwayat.html" class="btn btn-primary">Lihat di Pesanan Saya</a>
+            <a href="menu.html" class="btn btn-secondary">Buat Pesanan Baru</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Payment Gateway RajaPay (QRIS / Virtual Account / E-Wallet) -->
+  <div class="modal-backdrop no-print" id="paymentGatewayModal" role="dialog" aria-modal="true" aria-label="RajaPay Payment Gateway">
+    <div class="modal-dialog payment-gateway-dialog">
+      <button type="button" class="modal-close" id="closeGatewayModal" aria-label="Tutup Payment Gateway">&times;</button>
+      <div id="paymentGatewayContent">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Raja Ayam Nusantara</h3>
+          <p style="font-size: 0.9rem; color: #d8c4b5;">
+            Jl. Raya Serang - Jakarta KM 5, Kalodran, Walantaka, Kota Serang, Banten.<br>
+            Buka Setiap Hari: 10.00 &ndash; 22.00 WIB
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu &amp; Paket</a></li>
+            <li><a href="checkout.html">Pemesanan &amp; Pembayaran</a></li>
+            <li><a href="riwayat.html">Pesanan Saya</a></li>
+            <li><a href="admin.html">Portal Pengelola (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Identitas Project UAS</h4>
+          <p style="font-size: 0.88rem; color: #d8c4b5;">
+            Nama: <strong>M. Fajri Algifari</strong><br>
+            NIM: <strong>241091700348</strong><br>
+            No. Absen: <strong>10</strong> (Studi Kasus: Restoran Ayam)<br>
+            Pemrograman Web 1 &bull; Universitas Pamulang
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raja Ayam &mdash; M. Fajri Algifari.</span>
+        <span>Dibuat dengan HTML5, CSS3 Responsif, JavaScript &amp; jQuery.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

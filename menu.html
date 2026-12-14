@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar Menu Ayam dan Paket Hemat Raja Ayam - Filter kategori, pilih varian pedas, dan kelola keranjang pesanan.">
+  <title>Raja Ayam | Menu &amp; Paket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-raja-ayam.jpeg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="menu">
+
+  <!-- Header & Navigasi -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Raja Ayam">
+        <img src="assets/img/logo-raja-ayam.jpeg" alt="Logo Raja Ayam" class="brand-mark brand-mark-img" width="44" height="44">
+        <span class="brand-text">
+          <strong>Raja Ayam</strong>
+          <span>Digital Food Ordering</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html" class="active">Menu &amp; Paket</a></li>
+          <li><a href="checkout.html">Pemesanan</a></li>
+          <li><a href="riwayat.html">Pesanan Saya</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-pill-btn">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Halaman -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Menu Ayam &amp; Pilihan Paket Raja Ayam</h1>
+        <p>Pilih menu favorit Anda, atur tingkat kepedasan atau potongan ayam, gunakan kode promo, dan pantau total pembayaran langsung di panel keranjang.</p>
+      </div>
+    </section>
+
+    <!-- Area Katalog & Keranjang -->
+    <section class="section">
+      <div class="container">
+        <!-- Toolbar Filter & Pencarian -->
+        <div class="menu-toolbar" role="region" aria-label="Filter Menu">
+          <div class="category-tabs" id="categoryTabs">
+            <button type="button" class="filter-tab active" data-category="Semua">Semua</button>
+            <button type="button" class="filter-tab" data-category="Ayam Goreng">Ayam Goreng</button>
+            <button type="button" class="filter-tab" data-category="Ayam Bakar">Ayam Bakar</button>
+            <button type="button" class="filter-tab" data-category="Ayam Geprek">Ayam Geprek</button>
+            <button type="button" class="filter-tab" data-category="Paket Hemat">Paket Hemat</button>
+            <button type="button" class="filter-tab" data-category="Minuman &amp; Tambahan">Minuman &amp; Tambahan</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <input type="search" id="menuSearchInput" class="input-control" placeholder="Cari menu (mis. kremes, madu)..." aria-label="Cari menu">
+            <select id="menuSortSelect" class="input-control" aria-label="Urutkan harga menu">
+              <option value="default">Urutan: Rekomendasi</option>
+              <option value="price-asc">Harga: Termurah</option>
+              <option value="price-desc">Harga: Termahal</option>
+              <option value="name-asc">Nama: A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid Menu + Panel Keranjang -->
+        <div class="menu-workspace">
+          <div>
+            <p id="menuResultCount" style="margin-bottom: 14px; font-size: 0.9rem; color: var(--color-text-muted); font-weight: 600;"></p>
+            <div class="menu-grid" id="menuCatalogGrid">
+              <!-- Kartu menu dirender oleh JS -->
+            </div>
+          </div>
+
+          <!-- Panel Keranjang Belanja -->
+          <aside class="cart-panel" aria-label="Keranjang Pesanan">
+            <div class="cart-panel-head">
+              <div>
+                <h2 style="font-size: 1.18rem; font-family: var(--font-display);">Keranjang Pesanan</h2>
+                <span style="font-size: 0.8rem; color: var(--color-text-muted);" id="cartItemCountLabel">0 item dipilih</span>
+              </div>
+              <button type="button" class="cart-remove-btn" id="clearCartBtn">Kosongkan</button>
+            </div>
+
+            <div class="cart-items-list" id="cartItemsList">
+              <!-- Item keranjang dirender oleh JS -->
+            </div>
+
+            <!-- Form Kode Promo -->
+            <form class="promo-form" id="promoApplyForm">
+              <input type="text" id="promoCodeInput" class="input-control" placeholder="Kode promo (RAJA10)" aria-label="Kode Promo">
+              <button type="submit" class="btn btn-secondary btn-sm">Pakai</button>
+            </form>
+            <p id="promoStatusMsg" style="font-size: 0.8rem; margin-bottom: 8px; font-weight: 600;"></p>
+
+            <!-- Pilih Layanan untuk estimasi ongkir -->
+            <div class="form-group" style="margin-bottom: 10px;">
+              <label for="quickServiceType" style="font-size: 0.84rem;">Tipe Layanan</label>
+              <select id="quickServiceType" class="input-control" style="width: 100%;">
+                <option value="dine-in">Dine-In (Makan di Tempat)</option>
+                <option value="take-away">Take Away (Bawa Pulang)</option>
+                <option value="delivery">Delivery (+Rp 10.000)</option>
+              </select>
+            </div>
+
+            <!-- Rincian Pembayaran -->
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summarySubtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Diskon Promo</span>
+                <span id="summaryDiscount">- Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Pajak Restoran (10%)</span>
+                <span id="summaryTax">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="summaryDelivery">Rp 0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Bayar</span>
+                <span id="summaryTotal">Rp 0</span>
+              </div>
+            </div>
+
+            <a href="checkout.html" class="btn btn-primary btn-block" id="goToCheckoutBtn">
+              Lanjut ke Pemesanan &rarr;
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Kustomisasi Menu (jQuery fadeIn / fadeOut) -->
+  <div class="modal-backdrop" id="customizeModal" role="dialog" aria-modal="true" aria-labelledby="modalMenuTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeCustomizeModal" aria-label="Tutup modal">&times;</button>
+      <span class="menu-category" id="modalMenuCategory">Kategori</span>
+      <h2 id="modalMenuTitle" style="font-family: var(--font-display); margin: 4px 0 8px;">Nama Menu</h2>
+      <p id="modalMenuDesc" style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 16px;"></p>
+
+      <form id="customizeForm">
+        <input type="hidden" id="modalMenuId">
+
+        <div class="form-group">
+          <label for="modalVariantSelect">Pilih Varian / Potongan</label>
+          <select id="modalVariantSelect" class="input-control"></select>
+        </div>
+
+        <div class="form-group" id="spiceLevelGroup">
+          <label for="modalSpiceSelect">Level Kepedasan Sambal</label>
+          <select id="modalSpiceSelect" class="input-control">
+            <option value="Tidak Pedas (Level 0)">Tidak Pedas (Level 0)</option>
+            <option value="Pedas Sedang (Level 2)" selected>Pedas Sedang (Level 2)</option>
+            <option value="Pedas Mantap (Level 4)">Pedas Mantap (Level 4)</option>
+            <option value="Ekstra Pedas Raja (Level 5)">Ekstra Pedas Raja (Level 5)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="modalQtyInput">Jumlah Porsi</label>
+          <input type="number" id="modalQtyInput" class="input-control" min="1" max="50" value="1">
+        </div>
+
+        <div class="form-group">
+          <label for="modalNoteInput">Catatan Khusus (Opsional)</label>
+          <input type="text" id="modalNoteInput" class="input-control" placeholder="Contoh: sambal dipisah, kremesan banyak">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px;">
+          <div>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted); display: block;">Estimasi Harga</span>
+            <strong id="modalEstimatedPrice" style="font-size: 1.2rem; color: var(--color-primary);">Rp 0</strong>
+          </div>
+          <button type="submit" class="btn btn-primary">Tambah ke Keranjang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Raja Ayam Nusantara</h3>
+          <p style="font-size: 0.9rem; color: #d8c4b5;">
+            Jl. Raya Serang - Jakarta KM 5, Kalodran, Walantaka, Kota Serang, Banten.<br>
+            Buka Setiap Hari: 10.00 &ndash; 22.00 WIB
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu &amp; Paket</a></li>
+            <li><a href="checkout.html">Pemesanan &amp; Pembayaran</a></li>
+            <li><a href="riwayat.html">Pesanan Saya</a></li>
+            <li><a href="admin.html">Portal Pengelola (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Identitas Project UAS</h4>
+          <p style="font-size: 0.88rem; color: #d8c4b5;">
+            Nama: <strong>M. Fajri Algifari</strong><br>
+            NIM: <strong>241091700348</strong><br>
+            No. Absen: <strong>10</strong> (Studi Kasus: Restoran Ayam)<br>
+            Pemrograman Web 1 &bull; Universitas Pamulang
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raja Ayam &mdash; M. Fajri Algifari.</span>
+        <span>Dibuat dengan HTML5, CSS3 Responsif, JavaScript &amp; jQuery.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

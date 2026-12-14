@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lacak Pesanan Saya, Cek Status Pembayaran QRIS, dan Cetak Struk Digital Pelanggan Raja Ayam.">
+  <title>Raja Ayam | Pesanan Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-raja-ayam.jpeg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="riwayat">
+
+  <!-- Header & Navigasi Pelanggan -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Raja Ayam">
+        <img src="assets/img/logo-raja-ayam.jpeg" alt="Logo Raja Ayam" class="brand-mark brand-mark-img" width="44" height="44">
+        <span class="brand-text">
+          <strong>Raja Ayam</strong>
+          <span>Digital Food Ordering</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html">Menu &amp; Paket</a></li>
+          <li><a href="checkout.html">Pemesanan</a></li>
+          <li><a href="riwayat.html" class="active">Pesanan Saya</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-pill-btn">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Halaman Pelanggan -->
+    <section class="page-banner no-print">
+      <div class="container">
+        <span class="role-pill role-customer">Mode Pelanggan</span>
+        <h1>Pesanan Saya &amp; Lacak Pembayaran</h1>
+        <p>Pantau status pesanan Anda di sini, selesaikan pembayaran QRIS yang masih tertunda, atau buka kembali struk transaksi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Ringkasan Pesanan Pelanggan -->
+        <div class="stats-cards stats-cards-3 no-print">
+          <article class="kpi-card">
+            <span>Pesanan Saya Tercatat</span>
+            <strong id="custKpiTotal">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Menunggu Pembayaran</span>
+            <strong id="custKpiUnpaid">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Sedang Diproses / Siap</span>
+            <strong id="custKpiActive">0</strong>
+          </article>
+        </div>
+
+        <!-- Toolbar Lacak Pesanan Pelanggan -->
+        <div class="menu-toolbar no-print">
+          <div class="category-tabs" id="custStatusFilterTabs">
+            <button type="button" class="filter-tab active" data-status="Semua">Semua</button>
+            <button type="button" class="filter-tab" data-status="Menunggu Bayar">Menunggu Bayar</button>
+            <button type="button" class="filter-tab" data-status="Menunggu Verifikasi">Menunggu Verifikasi</button>
+            <button type="button" class="filter-tab" data-status="Diproses">Diproses</button>
+            <button type="button" class="filter-tab" data-status="Siap">Siap</button>
+            <button type="button" class="filter-tab" data-status="Selesai">Selesai</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <input type="search" id="custTrackInput" class="input-control" placeholder="Lacak kode transaksi (mis. RA-20261213-3055) atau No. HP...">
+            <a href="menu.html" class="btn btn-primary btn-sm">+ Pesan Lagi</a>
+          </div>
+        </div>
+
+        <!-- Daftar Pesanan Pelanggan -->
+        <div class="customer-orders-list no-print" id="customerOrdersList">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Struk Transaksi (jQuery) -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-label="Detail Struk Transaksi">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close no-print" id="closeReceiptModal" aria-label="Tutup modal">&times;</button>
+      <div class="receipt-box" id="modalReceiptContent">
+        <!-- Detail struk dirender oleh JS -->
+      </div>
+      <div class="no-print" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="modalPrintBtn">Cetak Struk</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalCloseOkBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Payment Gateway RajaPay (Untuk pelunasan QRIS / VA / E-Wallet yang tertunda) -->
+  <div class="modal-backdrop no-print" id="paymentGatewayModal" role="dialog" aria-modal="true" aria-label="RajaPay Payment Gateway">
+    <div class="modal-dialog payment-gateway-dialog">
+      <button type="button" class="modal-close" id="closeGatewayModal" aria-label="Tutup Payment Gateway">&times;</button>
+      <div id="paymentGatewayContent">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Raja Ayam Nusantara</h3>
+          <p style="font-size: 0.9rem; color: #d8c4b5;">
+            Jl. Raya Serang - Jakarta KM 5, Kalodran, Walantaka, Kota Serang, Banten.<br>
+            Buka Setiap Hari: 10.00 &ndash; 22.00 WIB
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu &amp; Paket</a></li>
+            <li><a href="checkout.html">Pemesanan &amp; Pembayaran</a></li>
+            <li><a href="riwayat.html">Pesanan Saya</a></li>
+            <li><a href="admin.html">Portal Pengelola (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Identitas Project UAS</h4>
+          <p style="font-size: 0.88rem; color: #d8c4b5;">
+            Nama: <strong>M. Fajri Algifari</strong><br>
+            NIM: <strong>241091700348</strong><br>
+            No. Absen: <strong>10</strong> (Studi Kasus: Restoran Ayam)<br>
+            Pemrograman Web 1 &bull; Universitas Pamulang
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raja Ayam &mdash; M. Fajri Algifari.</span>
+        <span>Dibuat dengan HTML5, CSS3 Responsif, JavaScript &amp; jQuery.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Pengelola (Admin) Raja Ayam - Kelola pembelian, verifikasi pembayaran QRIS, riwayat pemesanan, dan stok menu.">
+  <title>Raja Ayam | Portal Pengelola (Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-raja-ayam.jpeg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin" class="admin-theme">
+
+  <!-- Header Khusus Pengelola / Admin -->
+  <header class="site-header admin-header no-print">
+    <div class="container navbar">
+      <a href="admin.html" class="brand-logo" aria-label="Portal Pengelola Raja Ayam">
+        <img src="assets/img/logo-raja-ayam.jpeg" alt="Logo Raja Ayam" class="brand-mark brand-mark-img" width="44" height="44">
+        <span class="brand-text">
+          <strong>Raja Ayam</strong>
+          <span>Portal Pengelola &amp; Kasir</span>
+        </span>
+      </a>
+
+      <!-- <div class="admin-header-center">
+        <span class="role-pill role-admin">Mode Pengelola (Admin)</span>
+      </div> -->
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">Kembali</a>
+        <button type="button" class="btn btn-primary btn-sm" id="adminLogoutBtn" style="display: none;">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Layar Login Pengelola -->
+    <section class="section no-print" id="adminLoginSection">
+      <div class="container">
+        <article class="card-box admin-login-card">
+          <span class="role-pill role-admin" style="margin-bottom: 12px;">Akses Terbatas Pengelola</span>
+          <h2>Masuk Portal Admin Raja Ayam</h2>
+          <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 18px;">
+            Halaman ini khusus untuk <strong>pengelola / kasir restoran</strong> untuk mengelola pembelian masuk, memverifikasi pembayaran QRIS, dan memantau riwayat transaksi.
+          </p>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label for="adminUsername">Username Pengelola</label>
+              <input type="text" id="adminUsername" class="input-control" placeholder="Masukkan username (admin)" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+              <label for="adminPin">Password / PIN</label>
+              <input type="password" id="adminPin" class="input-control" placeholder="Masukkan password pengelola" autocomplete="current-password">
+              <span class="error-text" id="adminLoginError"></span>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">Masuk ke Dashboard Admin</button>
+              <button type="button" class="btn btn-secondary" id="fillDemoAdminBtn">Isi Akun Demo</button>
+            </div>
+          </form>
+
+          <!-- <div class="demo-cred-box"> -->
+            <!-- <strong>Kredensial Demo Pengelola:</strong><br> -->
+            <!-- Username: <code>admin</code> &bull; Password: <code>rajaayam123</code> -->
+          <!-- </div> -->
+        </article>
+      </div>
+    </section>
+
+    <!-- Dashboard Pengelola (Muncul setelah login) -->
+    <div id="adminDashboardSection" style="display: none;">
+      <section class="page-banner admin-banner no-print">
+        <div class="container admin-banner-row">
+          <div>
+            <span class="role-pill role-admin">Dashboard Pengelola Aktif</span>
+            <h1>Manajemen Pembelian &amp; Riwayat Pemesanan</h1>
+            <p>Verifikasi pembayaran QRIS / Virtual Account, ubah status pengerjaan dapur, pantau seluruh riwayat pesanan pelanggan, dan atur ketersediaan menu.</p>
+          </div>
+          <div class="admin-session-badge">
+            <span>Masuk sebagai</span>
+            <strong id="adminDisplayName">Pengelola Raja Ayam</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Tab Workspace Admin -->
+          <div class="admin-workspace-tabs no-print" role="tablist">
+            <button type="button" class="filter-tab active" data-admin-tab="orders">Kelola Pembelian &amp; Riwayat</button>
+            <button type="button" class="filter-tab" data-admin-tab="menus">Kelola Menu &amp; Stok</button>
+            <button type="button" class="filter-tab" data-admin-tab="gateway">QRIS &amp; Payment Gateway</button>
+          </div>
+
+          <!-- TAB 1: Kelola Pembelian & Riwayat Pemesanan -->
+          <div id="adminTabOrders" class="admin-tab-pane">
+            <!-- KPI Pengelola -->
+            <div class="stats-cards no-print">
+              <article class="kpi-card">
+                <span>Total Transaksi Masuk</span>
+                <strong id="kpiTotalTx">0</strong>
+              </article>
+              <article class="kpi-card">
+                <span>Menunggu Verifikasi Bayar</span>
+                <strong id="kpiPendingPayTx" style="color: var(--color-warning);">0</strong>
+              </article>
+              <article class="kpi-card">
+                <span>Pesanan Diproses / Siap</span>
+                <strong id="kpiActiveTx" style="color: var(--color-info);">0</strong>
+              </article>
+              <article class="kpi-card">
+                <span>Total Omzet Lunas</span>
+                <strong id="kpiRevenue" style="color: var(--color-success);">Rp 0</strong>
+              </article>
+            </div>
+
+            <!-- Toolbar Filter Admin -->
+            <div class="menu-toolbar no-print">
+              <div class="category-tabs" id="statusFilterTabs">
+                <button type="button" class="filter-tab active" data-status="Semua">Semua Status</button>
+                <button type="button" class="filter-tab" data-status="Menunggu Verifikasi">Perlu Verifikasi</button>
+                <button type="button" class="filter-tab" data-status="Menunggu Bayar">Menunggu Bayar</button>
+                <button type="button" class="filter-tab" data-status="Diproses">Diproses</button>
+                <button type="button" class="filter-tab" data-status="Siap">Siap</button>
+                <button type="button" class="filter-tab" data-status="Selesai">Selesai</button>
+                <button type="button" class="filter-tab" data-status="Dibatalkan">Dibatalkan</button>
+              </div>
+
+              <div class="toolbar-controls">
+                <select id="adminPaymentFilter" class="input-control" aria-label="Filter status pembayaran">
+                  <option value="Semua">Pembayaran: Semua</option>
+                  <option value="Menunggu Verifikasi Admin">Menunggu Verifikasi Admin</option>
+                  <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                  <option value="Lunas">Lunas</option>
+                  <option value="Bayar di Kasir / COD">Bayar di Kasir / COD</option>
+                  <option value="Dibatalkan">Dibatalkan</option>
+                </select>
+                <input type="search" id="txSearchInput" class="input-control" placeholder="Cari kode, nama, atau no. HP...">
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetDemoTxBtn">Reset Demo</button>
+              </div>
+            </div>
+
+            <!-- Tabel Manajemen Pembelian Admin -->
+            <div class="table-wrapper no-print">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode Transaksi</th>
+                    <th>Waktu</th>
+                    <th>Pelanggan</th>
+                    <th>Layanan</th>
+                    <th>Pembayaran &amp; Status Bayar</th>
+                    <th>Total</th>
+                    <th>Status Pesanan</th>
+                    <th>Aksi Pengelola</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody">
+                  <!-- Dirender oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: Kelola Menu & Ketersediaan Stok -->
+          <div id="adminTabMenus" class="admin-tab-pane" style="display: none;">
+            <div class="menu-toolbar no-print">
+              <div>
+                <h2 style="font-family: var(--font-display); font-size: 1.25rem;">Daftar Menu &amp; Ketersediaan</h2>
+                <p style="font-size: 0.85rem; color: var(--color-text-muted);">Perubahan status stok atau harga langsung berlaku pada halaman Menu Pelanggan.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetMenuOverridesBtn">Reset Harga &amp; Stok Default</button>
+            </div>
+
+            <div class="table-wrapper no-print">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Menu</th>
+                    <th>Kategori</th>
+                    <th>Harga Satuan (Rp)</th>
+                    <th>Status Ketersediaan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMenuTableBody">
+                  <!-- Dirender oleh JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: Pengaturan & Preview QRIS Payment Gateway -->
+          <div id="adminTabGateway" class="admin-tab-pane" style="display: none;">
+            <div class="checkout-grid no-print">
+              <article class="card-box">
+                <h2>Preview QRIS Merchant Raja Ayam</h2>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 16px;">
+                  Kode QRIS berikut ditampilkan secara otomatis kepada pelanggan pada jendela <strong>RajaPay Payment Gateway</strong> saat memilih metode pembayaran QRIS.
+                </p>
+                <div class="qris-card-frame" style="max-width: 320px; margin: 0 auto;">
+                  <div class="qris-card-header">
+                    <strong>QRIS</strong>
+                    <span>Standar Pembayaran Nasional</span>
+                  </div>
+                  <div class="qris-merchant-info">
+                    <strong>RAJA AYAM NUSANTARA</strong>
+                    <span>NMID: ID1020039481029</span>
+                  </div>
+                  <div class="qris-image-wrap">
+                    <img src="assets/img/qris-raja-ayam.png" alt="QRIS Merchant Raja Ayam">
+                  </div>
+                  <p class="qris-scan-note">Mendukung GoPay, OVO, DANA, ShopeePay, LinkAja &amp; Mobile Banking</p>
+                </div>
+              </article>
+
+              <article class="card-box">
+                <h2>Informasi Kanal Payment Gateway</h2>
+                <div class="summary-rows" style="border-top: none; padding-top: 0;">
+                  <div class="summary-row"><span>Gateway Provider</span><strong>RajaPay Gateway</strong></div>
+                  <div class="summary-row"><span>Nama Merchant</span><strong>RAJA AYAM NUSANTARA</strong></div>
+                  <div class="summary-row"><span>NMID QRIS</span><strong>ID1020039481029</strong></div>
+                  <div class="summary-row"><span>Prefix Virtual Account</span><strong>8808 (BCA / BRI / Mandiri)</strong></div>
+                  <div class="summary-row"><span>E-Wallet Merchant</span><strong>0812-9000-2026</strong></div>
+                  <div class="summary-row"><span>Batas Waktu Bayar</span><strong>15 Menit</strong></div>
+                </div>
+                <p style="font-size: 0.86rem; color: var(--color-text-muted); margin-top: 12px;">
+                  Catatan: Jika pelanggan memilih <em>"Bayar Nanti"</em> atau transfer manual, status transaksi akan muncul sebagai <strong>Menunggu Pembayaran</strong> di tab Kelola Pembelian dan dapat dikonfirmasi lunas oleh pengelola dengan satu klik.
+                </p>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Detail Struk Transaksi (jQuery) -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-label="Detail Struk Transaksi">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close no-print" id="closeReceiptModal" aria-label="Tutup modal">&times;</button>
+      <div class="receipt-box" id="modalReceiptContent">
+        <!-- Detail struk dirender oleh JS -->
+      </div>
+      <div class="no-print" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="modalPrintBtn">Cetak Struk</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalCloseOkBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Raja Ayam &mdash; Portal Pengelola</h3>
+          <p style="font-size: 0.9rem; color: #d8c4b5;">
+            Sistem Manajemen Pembelian, Payment Gateway QRIS &amp; Riwayat Pesanan Restoran Ayam.<br>
+            Buka Setiap Hari: 10.00 &ndash; 22.00 WIB
+          </p>
+        </div>
+        <div>
+          <h4>Akses Cepat</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda Pelanggan</a></li>
+            <li><a href="menu.html">Katalog Menu Pelanggan</a></li>
+            <li><a href="checkout.html">Halaman Checkout Pelanggan</a></li>
+            <li><a href="riwayat.html">Lacak Pesanan Pelanggan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Identitas Project UAS</h4>
+          <p style="font-size: 0.88rem; color: #d8c4b5;">
+            Nama: <strong>M. Fajri Algifari</strong><br>
+            NIM: <strong>241091700348</strong><br>
+            No. Absen: <strong>10</strong> (Studi Kasus: Restoran Ayam)<br>
+            Pemrograman Web 1 &bull; Universitas Pamulang
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raja Ayam &mdash; Portal Pengelola.</span>
+        <span>Dibuat dengan HTML5, CSS3 Responsif, JavaScript &amp; jQuery.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

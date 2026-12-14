@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Raja Ayam - Aplikasi Pemesanan Makanan Restoran Ayam Online: Menu Ayam Nusantara, Paket Hemat, Hitung Pembayaran & Riwayat Transaksi.">
+  <title>Raja Ayam | Beranda - Rajanya Ayam Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-raja-ayam.jpeg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Header & Navigasi Utama -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Raja Ayam">
+        <img src="assets/img/logo-raja-ayam.jpeg" alt="Logo Raja Ayam" class="brand-mark brand-mark-img" width="44" height="44">
+        <span class="brand-text">
+          <strong>Raja Ayam</strong>
+          <span>Digital Food Ordering</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="menu.html">Menu &amp; Paket</a></li>
+          <li><a href="checkout.html">Pemesanan</a></li>
+          <li><a href="riwayat.html">Pesanan Saya</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-pill-btn" aria-label="Buka Keranjang Pemesanan">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-badge">Freshly Cooked &bull; Resep Rempah Nusantara</span>
+            <h1 class="hero-title">Nikmati Sajian <span>Raja Ayam</span> Hangat Langsung ke Meja Anda</h1>
+            <p class="hero-desc">
+              Pilih menu ayam goreng kremes, ayam bakar madu, ayam geprek sambal korek, hingga paket hemat mahasiswa. Pesan praktis untuk Dine-In, Take Away, atau Delivery dengan perhitungan total otomatis.
+            </p>
+            <div class="hero-cta">
+              <a href="menu.html" class="btn btn-primary">Pesan Menu Sekarang</a>
+              <a href="riwayat.html" class="btn btn-secondary">Lacak Pesanan Saya</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong>12+ Menu</strong>
+                <span>Ayam, Paket &amp; Minuman</span>
+              </div>
+              <div class="stat-box">
+                <strong>3 Layanan</strong>
+                <span>Dine-In, Take Away, Delivery</span>
+              </div>
+              <div class="stat-box">
+                <strong>Level 1–5</strong>
+                <span>Kustomisasi Sambal Pedas</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Promo Banner Interaktif (Menggunakan jQuery slideToggle) -->
+        <aside class="promo-strip" aria-label="Informasi Kode Promo">
+          <div class="promo-strip-head">
+            <div>
+              <strong>Promo Spesial Raja Ayam Hari Ini!</strong>
+              <p style="font-size: 0.88rem; color: #e9d9cb;">Gunakan kode voucher saat memesan di halaman Menu atau Pemesanan.</p>
+            </div>
+            <button type="button" class="btn btn-accent btn-sm" id="togglePromoBtn">
+              Lihat Kode Promo
+            </button>
+          </div>
+          <div class="promo-strip-body" id="promoPanelBody">
+            <div class="promo-codes-grid">
+              <article class="promo-card">
+                <code>RAJA10</code>
+                <p style="font-size: 0.86rem;">Diskon <strong>10%</strong> untuk semua pembelian tanpa minimal order.</p>
+              </article>
+              <article class="promo-card">
+                <code>MAHASISWA</code>
+                <p style="font-size: 0.86rem;">Potongan langsung <strong>Rp 8.000</strong> minimal belanja Rp 40.000.</p>
+              </article>
+              <article class="promo-card">
+                <code>GRATISONGKIR</code>
+                <p style="font-size: 0.86rem;">Potongan <strong>Rp 10.000</strong> khusus layanan pesan antar (Delivery).</p>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Fitur Unggulan Sistem -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Layanan Digital</span>
+            <h2 class="section-title">Kenapa Memesan Melalui Aplikasi Raja Ayam?</h2>
+            <p class="section-subtitle">Dirancang khusus untuk mempercepat pemesanan restoran ayam dengan pencatatan transaksi transparan.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">&#127831;</div>
+            <h3>Katalog &amp; Paket Lengkap</h3>
+            <p>Tersedia pilihan menu satuan hingga paket hemat lengkap dengan nasi, tahu-tempe, dan minuman segar.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#127798;</div>
+            <h3>Kustomisasi Pedas &amp; Porsi</h3>
+            <p>Atur level kepedasan sambal (Level 1–5), pilih potongan dada/paha, atau tambah ekstra kremesan.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#129518;</div>
+            <h3>Hitung Total Otomatis</h3>
+            <p>Kalkulasi subtotal, potongan voucher promo, pajak restoran 10%, dan ongkos kirim secara real-time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#129534;</div>
+            <h3>Struk &amp; Riwayat Tercatat</h3>
+            <p>Setiap pesanan otomatis tersimpan ke riwayat transaksi dan dapat dipantau status pengerjaannya.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Best Seller (Diisi dinamis oleh JS dari data.js) -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Favorit Pelanggan</span>
+            <h2 class="section-title">Menu &amp; Paket Terlaris</h2>
+            <p class="section-subtitle">Klik "Pesan Cepat" untuk langsung menambah menu favorit ke keranjang Anda.</p>
+          </div>
+          <a href="menu.html" class="btn btn-secondary">Lihat Semua Menu &rarr;</a>
+        </div>
+
+        <div class="menu-grid" id="bestSellerGrid">
+          <!-- Dirender otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion (jQuery) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Informasi Pemesanan</span>
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqAccordion">
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Bagaimana cara memesan makanan di Raja Ayam?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Buka halaman <strong>Menu &amp; Paket</strong>, pilih menu ayam atau paket yang diinginkan, atur jumlah dan level pedas, lalu klik <strong>Lanjut ke Pemesanan</strong> untuk mengisi data pelanggan dan mencetak struk transaksi.
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Apakah bisa memesan untuk makan di tempat (Dine-In) dan Delivery?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Bisa! Pada halaman pemesanan tersedia pilihan <strong>Dine-In</strong> (isi nomor meja), <strong>Take Away</strong> (ambil di kasir), dan <strong>Delivery</strong> (diantar ke alamat tujuan dengan ongkos kirim flat Rp 10.000).
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Di mana saya bisa melihat status dan struk pesanan saya?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Semua pesanan yang sudah dikonfirmasi akan langsung tercatat di halaman <strong>Riwayat Transaksi</strong>. Anda dapat memantau status (Diproses, Siap, Selesai) serta membuka kembali struk digital kapan saja.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Raja Ayam Nusantara</h3>
+          <p style="font-size: 0.9rem; color: #d8c4b5;">
+            Jl. Raya Serang - Jakarta KM 5, Kalodran, Walantaka, Kota Serang, Banten.<br>
+            Buka Setiap Hari: 10.00 &ndash; 22.00 WIB
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="menu.html">Menu &amp; Paket</a></li>
+            <li><a href="checkout.html">Pemesanan &amp; Pembayaran</a></li>
+            <li><a href="riwayat.html">Pesanan Saya</a></li>
+            <li><a href="admin.html">Portal Pengelola (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Identitas Project UAS</h4>
+          <p style="font-size: 0.88rem; color: #d8c4b5;">
+            Nama: <strong>M. Fajri Algifari</strong><br>
+            NIM: <strong>241091700348</strong><br>
+            No. Absen: <strong>10</strong> (Studi Kasus: Restoran Ayam)<br>
+            Pemrograman Web 1 &bull; Universitas Pamulang
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Raja Ayam &mdash; M. Fajri Algifari.</span>
+        <span>Dibuat dengan HTML5, CSS3 Responsif, JavaScript &amp; jQuery.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
